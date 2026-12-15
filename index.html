@@ -351,12 +351,20 @@
     <section id="curriculum" class="py-16 sm:py-20 bg-[#f8fafc] border-b border-slate-200/80">
       <div class="max-w-5xl mx-auto px-4 sm:px-6">
         
-        <!-- Header -->
+        <!-- Header & Expand Controls -->
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 scroll-animate">
           <div>
             <span class="text-xs font-extrabold tracking-widest text-sky-600 uppercase">CURRICULUM</span>
             <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mt-1">960시간 10단계 실무 커리큘럼</h2>
             <p class="text-slate-500 text-sm sm:text-base mt-1">기초 서버·네트워크부터 최신 GPU 클러스터링, DBO 설계 및 316시간 실무 통합 프로젝트까지 단계별로 마스터합니다.</p>
+          </div>
+          <div class="flex items-center gap-2 self-start sm:self-end">
+            <button onclick="toggleAllModules(true)" class="hover-scale px-3.5 py-1.5 rounded-lg bg-white hover:bg-slate-100 text-xs font-bold text-slate-700 border border-slate-200 shadow-sm">
+              전체 펼치기
+            </button>
+            <button onclick="toggleAllModules(false)" class="hover-scale px-3.5 py-1.5 rounded-lg bg-white hover:bg-slate-100 text-xs font-bold text-slate-500 border border-slate-200 shadow-sm">
+              전체 닫기
+            </button>
           </div>
         </div>
 
@@ -378,67 +386,224 @@
           </div>
         </div>
 
-        <!-- 10 Modules List (공식 홈페이지 커리큘럼과 동일) -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 scroll-animate">
+        <!-- 10 Modules Accordion List -->
+        <div class="space-y-3.5 scroll-animate">
 
           <!-- Module 01 -->
-          <div class="hover-scale selectable-card bg-white rounded-2xl border border-slate-200/90 card-shadow px-5 py-4 sm:px-6 sm:py-5 flex items-center gap-3.5">
-            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-mono text-xs font-extrabold shrink-0">Module 01</span>
-            <h3 class="text-base sm:text-lg font-extrabold text-slate-900">데이터센터 이해 및 네트워크 기본</h3>
+          <div id="card-m01" class="hover-scale bg-white rounded-2xl border border-slate-200/90 card-shadow overflow-hidden">
+            <button onclick="toggleItem('m01')" class="w-full px-5 py-4 sm:px-6 sm:py-5 flex items-center justify-between text-left hover:bg-slate-50/80 transition-colors">
+              <div class="flex items-start sm:items-center gap-3.5 pr-3">
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-mono text-xs font-extrabold shrink-0 mt-0.5 sm:mt-0">Module 01</span>
+                <div>
+                  <h3 class="text-base sm:text-lg font-extrabold text-slate-900">데이터센터 이해 및 네트워크 기본</h3>
+                  <p class="text-xs sm:text-sm text-slate-500 mt-0.5">안정적인 서비스 제공을 위한 데이터센터 네트워크 구축의 시작</p>
+                </div>
+              </div>
+              <i data-lucide="chevron-down" id="icon-m01" class="w-5 h-5 text-slate-400 shrink-0 transition-transform duration-200"></i>
+            </button>
+            <div id="content-m01" class="hidden px-5 pb-5 pt-3 sm:px-6 border-t border-slate-100 bg-slate-50/50">
+              <ul class="space-y-2 text-xs sm:text-sm text-slate-700">
+                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-sky-500 shrink-0"></span><span>AI 데이터센터 최신 기술 트렌드 및 일반 IDC와의 차이점 분석</span></li>
+                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-sky-500 shrink-0"></span><span>OSI 7계층, IP 주소 체계 등 네트워크 기초 인프라 개념 확립</span></li>
+                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-sky-500 shrink-0"></span><span>스위치, 라우터 동작 원리 및 케이블링 기반 물리적 인프라 구성</span></li>
+                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-sky-500 shrink-0"></span><span>인피니밴드 및 초고속 네트워크 기반의 하이퍼커넥트(HCX) 기술 이해</span></li>
+              </ul>
+            </div>
           </div>
 
           <!-- Module 02 -->
-          <div class="hover-scale selectable-card bg-white rounded-2xl border border-slate-200/90 card-shadow px-5 py-4 sm:px-6 sm:py-5 flex items-center gap-3.5">
-            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-mono text-xs font-extrabold shrink-0">Module 02</span>
-            <h3 class="text-base sm:text-lg font-extrabold text-slate-900">리눅스 서버 시스템 관리</h3>
+          <div id="card-m02" class="hover-scale bg-white rounded-2xl border border-slate-200/90 card-shadow overflow-hidden">
+            <button onclick="toggleItem('m02')" class="w-full px-5 py-4 sm:px-6 sm:py-5 flex items-center justify-between text-left hover:bg-slate-50/80 transition-colors">
+              <div class="flex items-start sm:items-center gap-3.5 pr-3">
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-mono text-xs font-extrabold shrink-0 mt-0.5 sm:mt-0">Module 02</span>
+                <div>
+                  <h3 class="text-base sm:text-lg font-extrabold text-slate-900">리눅스 서버 시스템 관리</h3>
+                  <p class="text-xs sm:text-sm text-slate-500 mt-0.5">AI클러스터 구현을 위한 리눅스 기술의 기본 및 자동화 활용</p>
+                </div>
+              </div>
+              <i data-lucide="chevron-down" id="icon-m02" class="w-5 h-5 text-slate-400 shrink-0 transition-transform duration-200"></i>
+            </button>
+            <div id="content-m02" class="hidden px-5 pb-5 pt-3 sm:px-6 border-t border-slate-100 bg-slate-50/50">
+              <ul class="space-y-2 text-xs sm:text-sm text-slate-700">
+                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-sky-500 shrink-0"></span><span>서버 하드웨어 종류 파악 및 리눅스 OS 설치·파일시스템 관리</span></li>
+                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-sky-500 shrink-0"></span><span>사용자 권한 및 프로세스 관리를 통한 시스템 최적화 실무</span></li>
+                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-sky-500 shrink-0"></span><span>패치 관리, 백업 및 로그 분석을 활용한 데이터센터 장애 대응 실습</span></li>
+                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-sky-500 shrink-0"></span><span>IT 시스템 안정 운용 환경 구축 역량 습득</span></li>
+              </ul>
+            </div>
           </div>
 
           <!-- Module 03 -->
-          <div class="hover-scale selectable-card bg-white rounded-2xl border border-slate-200/90 card-shadow px-5 py-4 sm:px-6 sm:py-5 flex items-center gap-3.5">
-            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-mono text-xs font-extrabold shrink-0">Module 03</span>
-            <h3 class="text-base sm:text-lg font-extrabold text-slate-900">AI데이터센터를 위한 스토리지 구축</h3>
+          <div id="card-m03" class="hover-scale bg-white rounded-2xl border border-slate-200/90 card-shadow overflow-hidden">
+            <button onclick="toggleItem('m03')" class="w-full px-5 py-4 sm:px-6 sm:py-5 flex items-center justify-between text-left hover:bg-slate-50/80 transition-colors">
+              <div class="flex items-start sm:items-center gap-3.5 pr-3">
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-mono text-xs font-extrabold shrink-0 mt-0.5 sm:mt-0">Module 03</span>
+                <div>
+                  <h3 class="text-base sm:text-lg font-extrabold text-slate-900">AI데이터센터를 위한 스토리지 구축</h3>
+                  <p class="text-xs sm:text-sm text-slate-500 mt-0.5">안정적인 데이터 저장과 복구를 위한 스토리지 구현 기술의 첫걸음</p>
+                </div>
+              </div>
+              <i data-lucide="chevron-down" id="icon-m03" class="w-5 h-5 text-slate-400 shrink-0 transition-transform duration-200"></i>
+            </button>
+            <div id="content-m03" class="hidden px-5 pb-5 pt-3 sm:px-6 border-t border-slate-100 bg-slate-50/50">
+              <ul class="space-y-2 text-xs sm:text-sm text-slate-700">
+                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-sky-500 shrink-0"></span><span>블록, 오브젝트, 파일 스토리지의 개념 이해 및 서버 구축 실무</span></li>
+                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-sky-500 shrink-0"></span><span>스토리지 클러스터 맵 관리, 튜닝 및 장애 처리 프로세스 숙달</span></li>
+                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-sky-500 shrink-0"></span><span>NVMe SSD 기반 AI 워크로드 처리를 위한 고성능 스토리지 구성</span></li>
+                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-sky-500 shrink-0"></span><span>kt cloud 서비스 기반의 대규모 데이터 저장 및 관리 체계 실습</span></li>
+              </ul>
+            </div>
           </div>
 
           <!-- Module 04 -->
-          <div class="hover-scale selectable-card bg-white rounded-2xl border border-slate-200/90 card-shadow px-5 py-4 sm:px-6 sm:py-5 flex items-center gap-3.5">
-            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-mono text-xs font-extrabold shrink-0">Module 04</span>
-            <h3 class="text-base sm:text-lg font-extrabold text-slate-900">가상화/컨테이너 및 쿠버네티스 관리</h3>
+          <div id="card-m04" class="hover-scale bg-white rounded-2xl border border-slate-200/90 card-shadow overflow-hidden">
+            <button onclick="toggleItem('m04')" class="w-full px-5 py-4 sm:px-6 sm:py-5 flex items-center justify-between text-left hover:bg-slate-50/80 transition-colors">
+              <div class="flex items-start sm:items-center gap-3.5 pr-3">
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-mono text-xs font-extrabold shrink-0 mt-0.5 sm:mt-0">Module 04</span>
+                <div>
+                  <h3 class="text-base sm:text-lg font-extrabold text-slate-900">가상화/컨테이너 및 쿠버네티스 관리</h3>
+                  <p class="text-xs sm:text-sm text-slate-500 mt-0.5">클라우드 네이티브 기반의 개발환경 구현과 자원관리</p>
+                </div>
+              </div>
+              <i data-lucide="chevron-down" id="icon-m04" class="w-5 h-5 text-slate-400 shrink-0 transition-transform duration-200"></i>
+            </button>
+            <div id="content-m04" class="hidden px-5 pb-5 pt-3 sm:px-6 border-t border-slate-100 bg-slate-50/50">
+              <ul class="space-y-2 text-xs sm:text-sm text-slate-700">
+                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-sky-500 shrink-0"></span><span>SDDC(소프트웨어 정의 데이터센터) 및 서버·NW·스토리지 가상화 이해</span></li>
+                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-sky-500 shrink-0"></span><span>도커 컨테이너 기술 및 쿠버네티스(K8s) 오케스트레이션 실습</span></li>
+                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-sky-500 shrink-0"></span><span>프로메테우스, 그라파나 활용 인프라 모니터링 및 자원 최적화 관리</span></li>
+                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-sky-500 shrink-0"></span><span>퍼블릭 클라우드 연동을 통한 하이브리드 인프라 활용 능력 배양</span></li>
+              </ul>
+            </div>
           </div>
 
           <!-- Module 05 -->
-          <div class="hover-scale selectable-card bg-white rounded-2xl border border-slate-200/90 card-shadow px-5 py-4 sm:px-6 sm:py-5 flex items-center gap-3.5">
-            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-mono text-xs font-extrabold shrink-0">Module 05</span>
-            <h3 class="text-base sm:text-lg font-extrabold text-slate-900">GPU 클러스터 구축 및 GPU 클러스터 가상화를 이용한 오케스트레이션</h3>
+          <div id="card-m05" class="hover-scale bg-white rounded-2xl border border-slate-200/90 card-shadow overflow-hidden">
+            <button onclick="toggleItem('m05')" class="w-full px-5 py-4 sm:px-6 sm:py-5 flex items-center justify-between text-left hover:bg-slate-50/80 transition-colors">
+              <div class="flex items-start sm:items-center gap-3.5 pr-3">
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-mono text-xs font-extrabold shrink-0 mt-0.5 sm:mt-0">Module 05</span>
+                <div>
+                  <h3 class="text-base sm:text-lg font-extrabold text-slate-900">GPU 클러스터 구축 및 GPU 클러스터 가상화를 이용한 오케스트레이션</h3>
+                  <p class="text-xs sm:text-sm text-slate-500 mt-0.5">물리 GPU를 클라우드 네이티브 환경에서 사용하기 위한 노력</p>
+                </div>
+              </div>
+              <i data-lucide="chevron-down" id="icon-m05" class="w-5 h-5 text-slate-400 shrink-0 transition-transform duration-200"></i>
+            </button>
+            <div id="content-m05" class="hidden px-5 pb-5 pt-3 sm:px-6 border-t border-slate-100 bg-slate-50/50">
+              <ul class="space-y-2 text-xs sm:text-sm text-slate-700">
+                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-sky-500 shrink-0"></span><span>NVIDIA H100 DGX 구성 및 CephFS 분산 파일시스템 연동</span></li>
+                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-sky-500 shrink-0"></span><span>HAC(Hyperscale AI Computing) 기반 GPU 자원 동적 할당 기술 실습</span></li>
+                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-sky-500 shrink-0"></span><span>Slurm 스케줄러 활용 및 Ansible 기반의 인프라 구성 자동화 구현</span></li>
+                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-sky-500 shrink-0"></span><span>NVLink 및 인피니밴드 기술을 활용한 GPU 간 통신 병목 해결 역량 확보</span></li>
+              </ul>
+            </div>
           </div>
 
           <!-- Module 06 -->
-          <div class="hover-scale selectable-card bg-white rounded-2xl border border-slate-200/90 card-shadow px-5 py-4 sm:px-6 sm:py-5 flex items-center gap-3.5">
-            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-mono text-xs font-extrabold shrink-0">Module 06</span>
-            <h3 class="text-base sm:text-lg font-extrabold text-slate-900">데이터센터 보안</h3>
+          <div id="card-m06" class="hover-scale bg-white rounded-2xl border border-slate-200/90 card-shadow overflow-hidden">
+            <button onclick="toggleItem('m06')" class="w-full px-5 py-4 sm:px-6 sm:py-5 flex items-center justify-between text-left hover:bg-slate-50/80 transition-colors">
+              <div class="flex items-start sm:items-center gap-3.5 pr-3">
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-mono text-xs font-extrabold shrink-0 mt-0.5 sm:mt-0">Module 06</span>
+                <div>
+                  <h3 class="text-base sm:text-lg font-extrabold text-slate-900">데이터센터 보안</h3>
+                  <p class="text-xs sm:text-sm text-slate-500 mt-0.5">AI 데이터센터의 중요 데이터와 모델의 보안성을 극대화하는 방안</p>
+                </div>
+              </div>
+              <i data-lucide="chevron-down" id="icon-m06" class="w-5 h-5 text-slate-400 shrink-0 transition-transform duration-200"></i>
+            </button>
+            <div id="content-m06" class="hidden px-5 pb-5 pt-3 sm:px-6 border-t border-slate-100 bg-slate-50/50">
+              <ul class="space-y-2 text-xs sm:text-sm text-slate-700">
+                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-sky-500 shrink-0"></span><span>방화벽, VPN, NAC, EDR 등 보안 솔루션별 특장점 및 정책 수립</span></li>
+                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-sky-500 shrink-0"></span><span>국내 최고 수준의 CSAP 인증 기반 공공/기업 보안 체계 이해</span></li>
+                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-sky-500 shrink-0"></span><span>SIEM 기반 실시간 모니터링 및 이벤트 처리를 통한 위협 대응 실무</span></li>
+                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-sky-500 shrink-0"></span><span>AI 데이터센터를 위한 통합 보안 관제(SOC) 시스템 구성 및 운영</span></li>
+              </ul>
+            </div>
           </div>
 
           <!-- Module 07 -->
-          <div class="hover-scale selectable-card bg-white rounded-2xl border border-slate-200/90 card-shadow px-5 py-4 sm:px-6 sm:py-5 flex items-center gap-3.5">
-            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-mono text-xs font-extrabold shrink-0">Module 07</span>
-            <h3 class="text-base sm:text-lg font-extrabold text-slate-900">데이터센터 퍼실리티 이해</h3>
+          <div id="card-m07" class="hover-scale bg-white rounded-2xl border border-slate-200/90 card-shadow overflow-hidden">
+            <button onclick="toggleItem('m07')" class="w-full px-5 py-4 sm:px-6 sm:py-5 flex items-center justify-between text-left hover:bg-slate-50/80 transition-colors">
+              <div class="flex items-start sm:items-center gap-3.5 pr-3">
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-mono text-xs font-extrabold shrink-0 mt-0.5 sm:mt-0">Module 07</span>
+                <div>
+                  <h3 class="text-base sm:text-lg font-extrabold text-slate-900">데이터센터 퍼실리티 이해</h3>
+                  <p class="text-xs sm:text-sm text-slate-500 mt-0.5">데이터센터 시설 운영 관리의 시작 및 그린 IDC 트렌드</p>
+                </div>
+              </div>
+              <i data-lucide="chevron-down" id="icon-m07" class="w-5 h-5 text-slate-400 shrink-0 transition-transform duration-200"></i>
+            </button>
+            <div id="content-m07" class="hidden px-5 pb-5 pt-3 sm:px-6 border-t border-slate-100 bg-slate-50/50">
+              <ul class="space-y-2 text-xs sm:text-sm text-slate-700">
+                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-sky-500 shrink-0"></span><span>전력 공급(UPS, 배전반) 및 냉방(항온항습, CFD 공기질 관리) 시스템 이해</span></li>
+                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-sky-500 shrink-0"></span><span>그린 데이터센터 트렌드 및 에너지 효율화 기술(PUE 개선 등) 학습</span></li>
+                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-sky-500 shrink-0"></span><span>화재 감지 및 가스 소화 설비 등 IDC 안전 방재 기준(KFS 1280) 습득</span></li>
+                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-sky-500 shrink-0"></span><span>시설 제어 시스템 관리 및 통합 인프라 진단 노하우 습득</span></li>
+              </ul>
+            </div>
           </div>
 
           <!-- Module 08 -->
-          <div class="hover-scale selectable-card bg-white rounded-2xl border border-slate-200/90 card-shadow px-5 py-4 sm:px-6 sm:py-5 flex items-center gap-3.5">
-            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-mono text-xs font-extrabold shrink-0">Module 08</span>
-            <h3 class="text-base sm:text-lg font-extrabold text-slate-900">데이터센터 설계 및 구축 실무</h3>
+          <div id="card-m08" class="hover-scale bg-white rounded-2xl border border-slate-200/90 card-shadow overflow-hidden">
+            <button onclick="toggleItem('m08')" class="w-full px-5 py-4 sm:px-6 sm:py-5 flex items-center justify-between text-left hover:bg-slate-50/80 transition-colors">
+              <div class="flex items-start sm:items-center gap-3.5 pr-3">
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-mono text-xs font-extrabold shrink-0 mt-0.5 sm:mt-0">Module 08</span>
+                <div>
+                  <h3 class="text-base sm:text-lg font-extrabold text-slate-900">데이터센터 설계 및 구축 실무</h3>
+                  <p class="text-xs sm:text-sm text-slate-500 mt-0.5">데이터센터를 설계하고 구축하기 위해 필요한 실무 이론 수립</p>
+                </div>
+              </div>
+              <i data-lucide="chevron-down" id="icon-m08" class="w-5 h-5 text-slate-400 shrink-0 transition-transform duration-200"></i>
+            </button>
+            <div id="content-m08" class="hidden px-5 pb-5 pt-3 sm:px-6 border-t border-slate-100 bg-slate-50/50">
+              <ul class="space-y-2 text-xs sm:text-sm text-slate-700">
+                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-sky-500 shrink-0"></span><span>데이터센터 인프라 설계 가이드라인 분석</span></li>
+                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-sky-500 shrink-0"></span><span>에너지 효율, 환경, 보안 등 지속 가능한 운영(Sustainability) 기준 수립</span></li>
+                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-sky-500 shrink-0"></span><span>데이터센터 설계·건설·운영 전반의 전략 인프라 구축 프로세스 학습</span></li>
+                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-sky-500 shrink-0"></span><span>kt cloud의 DBO(Design-Build-Operate) 전문 서비스 모델 연구</span></li>
+              </ul>
+            </div>
           </div>
 
           <!-- Module 09 -->
-          <div class="hover-scale selectable-card bg-white rounded-2xl border border-sky-200 card-shadow px-5 py-4 sm:px-6 sm:py-5 flex items-center gap-3.5">
-            <span class="px-2.5 py-1 rounded-lg bg-sky-100 text-sky-700 font-mono text-xs font-extrabold shrink-0">Module 09</span>
-            <h3 class="text-base sm:text-lg font-extrabold text-slate-900">kt cloud 데이터센터와 클라우드 서비스 운영 전략</h3>
+          <div id="card-m09" class="hover-scale bg-white rounded-2xl border border-sky-200 card-shadow overflow-hidden">
+            <button onclick="toggleItem('m09')" class="w-full px-5 py-4 sm:px-6 sm:py-5 flex items-center justify-between text-left hover:bg-sky-50/40 transition-colors">
+              <div class="flex items-start sm:items-center gap-3.5 pr-3">
+                <span class="px-2.5 py-1 rounded-lg bg-sky-100 text-sky-700 font-mono text-xs font-extrabold shrink-0 mt-0.5 sm:mt-0">Module 09</span>
+                <div>
+                  <h3 class="text-base sm:text-lg font-extrabold text-slate-900">kt cloud 데이터센터와 클라우드 서비스 운영 전략</h3>
+                  <p class="text-xs sm:text-sm text-slate-500 mt-0.5">kt cloud 데이터센터를 기반으로 이해하는 클라우드 운영 관리 방안</p>
+                </div>
+              </div>
+              <i data-lucide="chevron-down" id="icon-m09" class="w-5 h-5 text-slate-400 shrink-0 transition-transform duration-200"></i>
+            </button>
+            <div id="content-m09" class="hidden px-5 pb-5 pt-3 sm:px-6 border-t border-sky-100 bg-sky-50/30">
+              <ul class="space-y-2 text-xs sm:text-sm text-slate-700">
+                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-sky-600 shrink-0"></span><span>데이터센터 설계와 운영 관리 전략 이해</span></li>
+                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-sky-600 shrink-0"></span><span>kt cloud의 클라우드 서비스 모델(IaaS, PaaS, SaaS) 분석</span></li>
+                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-sky-600 shrink-0"></span><span>데이터 보안 및 규정 준수 관리 전략 학습</span></li>
+                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-sky-600 shrink-0"></span><span>클라우드 운영 자동화와 비용 최적화 방안 구축</span></li>
+              </ul>
+            </div>
           </div>
 
           <!-- Module 10 -->
-          <div class="hover-scale selectable-card bg-white rounded-2xl border-2 border-sky-500 card-shadow px-5 py-4 sm:px-6 sm:py-5 flex items-center gap-3.5">
-            <span class="px-2.5 py-1 rounded-lg bg-sky-600 text-white font-mono text-xs font-extrabold shrink-0">Module 10 (프로젝트)</span>
-            <h3 class="text-base sm:text-lg font-extrabold text-slate-900">GPU 클러스터 기반 자원 배포 자동화</h3>
+          <div id="card-m10" class="hover-scale bg-white rounded-2xl border-2 border-sky-500 card-shadow overflow-hidden">
+            <button onclick="toggleItem('m10')" class="w-full px-5 py-4 sm:px-6 sm:py-5 flex items-center justify-between text-left hover:bg-sky-50/40 transition-colors">
+              <div class="flex items-start sm:items-center gap-3.5 pr-3">
+                <span class="px-2.5 py-1 rounded-lg bg-sky-600 text-white font-mono text-xs font-extrabold shrink-0 mt-0.5 sm:mt-0">Module 10 (프로젝트)</span>
+                <div>
+                  <h3 class="text-base sm:text-lg font-extrabold text-slate-900">GPU 클러스터 기반 자원 배포 자동화</h3>
+                  <p class="text-xs sm:text-sm text-slate-500 mt-0.5">전체 훈련 시간의 32.5%를 투입하여 완성하는 실무 수준의 AI 인프라 프로젝트</p>
+                </div>
+              </div>
+              <i data-lucide="chevron-down" id="icon-m10" class="w-5 h-5 text-sky-600 shrink-0 transition-transform duration-200"></i>
+            </button>
+            <div id="content-m10" class="hidden px-5 pb-5 pt-3 sm:px-6 border-t border-sky-100 bg-sky-50/30">
+              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                전체 훈련 시간의 32.5%를 투입하여 완성하는 실무 수준의 AI 인프라 프로젝트
+              </p>
+            </div>
           </div>
 
         </div>
@@ -1088,6 +1253,26 @@
         icon.classList.remove('rotate-180');
         if (card) card.classList.remove('active-scale');
       }
+    }
+
+    // 커리큘럼 전체 펼치기 / 닫기
+    function toggleAllModules(open) {
+      const ids = ['m01', 'm02', 'm03', 'm04', 'm05', 'm06', 'm07', 'm08', 'm09', 'm10'];
+      ids.forEach(id => {
+        const content = document.getElementById('content-' + id);
+        const icon = document.getElementById('icon-' + id);
+        const card = document.getElementById('card-' + id);
+        if (!content || !icon) return;
+        if (open) {
+          content.classList.remove('hidden');
+          icon.classList.add('rotate-180');
+          if (card) card.classList.add('active-scale');
+        } else {
+          content.classList.add('hidden');
+          icon.classList.remove('rotate-180');
+          if (card) card.classList.remove('active-scale');
+        }
+      });
     }
 
     document.addEventListener('DOMContentLoaded', () => {
